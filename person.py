@@ -26,9 +26,13 @@ class Student(Person):
         for grade in self.subject_grade.values():
             point = School.grade_to_value(grade)
             sum+=point
-        gpa = sum / len(self.subject_grade)
-        self.grade = School.value_to_grade(gpa)
-
+        if sum==0:
+            gpa= 0.00
+            self.grade=School.value_to_grade(gpa)
+        else:
+            gpa = sum / len(self.subject_grade)
+            self.grade = School.value_to_grade(gpa)
+        return ''
     @property
     def student_id(self):
         return self.__id

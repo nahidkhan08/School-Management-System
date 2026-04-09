@@ -16,6 +16,6 @@ class ClassRoom:
         for subject in self.subjects:
             subject.exam(self.students)
         for student in self.students:
-            student.fina_grade()
+            student.final_grade()
 
         
